@@ -1,0 +1,28 @@
+:root {
+  --sans: "Times New Roman", Times, "Songti SC", SimSun, serif;
+  --serif: var(--sans);
+}
+body, button, input, select, textarea, .pswp { font-family: var(--sans); }
+h1, h2, h3 { letter-spacing: -.035em; }
+.letters { font: 400 clamp(4rem,20vw,18rem)/.94 var(--serif); letter-spacing: -.045em; }
+@keyframes lettering {
+  0%, 100% { transform: translateY(.035em) skewX(3deg) scale(.95, .94); }
+  50% { transform: translateY(-.095em) skewX(-4deg) scale(1.04, 1.08); }
+}
+.letters span {
+  display: inline-block;
+  transform-origin: 50% 75%;
+  animation: lettering 2.8s ease-in-out var(--delay) infinite;
+}
+.letters.paused span { animation-play-state: paused; }
+@media(prefers-reduced-motion:reduce){.letters span { animation:none; }}
+
+.letters { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .letters span {
+    translate: 0 calc(-.12em * var(--proximity, 0));
+    scale: calc(1 + .12 * var(--proximity, 0)) calc(1 + .22 * var(--proximity, 0));
+    rotate: calc(-5deg * var(--proximity, 0));
+    transition: translate 160ms ease-out, scale 160ms ease-out, rotate 160ms ease-out;
+  }
+}

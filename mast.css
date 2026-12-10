@@ -1,0 +1,66 @@
+:root{--ground:#24202c;--ink:#fff4df;--accent:#daa9ff;--paper:#f8f5e9;--dark:#241d29;--work:#e6c5ed;--pad:clamp(1.3rem,4.1vw,5rem);--sans:Bricolage,system-ui,sans-serif;--serif:"Book Antiqua",Palatino,Georgia,"Songti SC",serif;--curve:cubic-bezier(.22,1,.36,1)}
+body[data-gel=day]{--ground:#c7dcf3;--ink:#202747;--accent:#384caa}
+body[data-gel=warm]{--ground:#f7be93;--ink:#49242a;--accent:#812838}
+.mast{min-height:35rem;height:calc(100svh - 4.7rem);padding:1rem var(--pad) 1.4rem;display:grid;grid-template-rows:auto 1fr auto;background:var(--ground);color:var(--ink);isolation:isolate}
+.mast-meta,.mast-base,.section-line,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.mast-meta{align-items:flex-start}.mast-meta p{margin:0;font-size:clamp(1.15rem,1.7vw,1.7rem);line-height:1.05;letter-spacing:-.035em}.mast-meta p span{font-size:.7em;letter-spacing:.12em}
+.gels{border:0;margin:0;padding:0;position:relative;display:flex;align-items:center}.gels[hidden]{display:none}.gels legend{position:absolute;right:100%;top:.55rem;margin-right:.6rem;white-space:nowrap;font-size:.8rem}
+.gels button{display:grid;place-items:center;width:2rem;height:2.3rem;border:0;background:none;padding:.3rem}.gels button:before{content:"";width:1.18rem;height:1.18rem;border:1px solid currentColor;background:var(--swatch);transform:rotate(10deg);transition:transform .3s var(--curve)}
+.gels button[aria-pressed=true]:before{outline:1px solid var(--ink);outline-offset:3px;transform:rotate(-9deg)}
+[data-gel=night]{--swatch:#a38abd}[data-gel=day]{--swatch:#bddeff}[data-gel=warm]{--swatch:#f8b789}
+.mast-sign{text-align:center;align-self:center;margin-top:-1.5rem}
+.letters{display:inline-flex;align-items:baseline;justify-content:center;margin:0;white-space:nowrap;font:740 clamp(5rem,24vw,32rem)/.82 var(--sans);letter-spacing:-.037em;padding-right:.037em;font-variation-settings:"opsz" 96,"wdth" 88}
+.letters span{display:inline-block;font-variation-settings:"opsz" 96,"wdth" var(--width,88),"wght" var(--weight,740);transform:translateY(var(--lift,0)) rotate(var(--tilt,0deg));transition:font-variation-settings .45s var(--curve),transform .45s var(--curve)}
+.native-name{margin:clamp(1.8rem,3.5vw,3.2rem) 0 0;padding-left:.7em;font:400 10pt/1.4 var(--serif);letter-spacing:.7em;color:inherit}
+.letters { display: block; width: min(83vw, 83rem); margin-inline: auto; padding: 0; }
+.letters canvas { display: none; width: 100%; height: clamp(5rem, 17vw, 17rem); }
+.letters.has-canvas canvas { display: block; }
+.letters.has-canvas .word-backup { display: none; }
+.mast-base { display: block; }
+.index-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  margin-bottom: 8px;
+}
+.index-heading > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+#letter-motion {
+  min-height: 44px;
+  border: 0;
+  padding: 8px 0 8px 12px;
+  background: transparent;
+  color: inherit;
+  font: .875rem var(--sans);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.mini-stills { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.mini-stills a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: clamp(1rem,1.5vw,1.5rem);
+  line-height: 1.1;
+}
+.mini-stills img {
+  width: clamp(3.5rem,6vw,6.5rem);
+  height: auto;
+  aspect-ratio: 120 / 78;
+  transition: transform .5s var(--curve);
+}
+.mini-stills small { display: block; margin-top: 4px; color: var(--accent); font: .875rem var(--serif); }
+@media (hover:hover) {
+  .mini-stills a:hover img { transform: rotate(-3deg) translateY(-3px); }
+}
+.mast-base .mini-stills a:hover { text-decoration: none; }
+.gels button { min-width: 44px; min-height: 44px; }
+.nav{background:var(--ground);color:var(--ink);justify-content:flex-end}
+.mast .mini-stills{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.mast .mini-stills{grid-template-columns:1fr}.mast .mini-stills img{width:44px}.letters{width:88vw}.letters canvas{height:21vw}.mast{min-height:33rem}.gels legend{position:static}.mast-base .mini-stills a{padding:3px 0}}
